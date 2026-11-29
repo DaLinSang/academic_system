@@ -52,7 +52,11 @@ _MEMORY_SIGNALS = (
     # 偏好 / 对未来回答方式的要求
     "我偏好", "我喜欢", "我习惯", "我一直", "我目前", "我们现在",
     "以后都", "之后都", "以后用", "以后回答", "以后请", "往后都", "从现在起",
-    "每次回答", "回答时请", "回答之前", "回答前请", "以后在回答",
+    # Issue #116：口语里的"后面/接下来"与"以后"同义，此前只覆盖否定式
+    # （"后面别/后面不要"），肯定式"后面回答"漏掉，导致真实用户表述
+    # "我希望你后面回答我的问题的时候…"被闸 1 直接过滤、记忆根本没写入。
+    "后面都", "后面回答", "后面请用", "后面请", "接下来都", "接下来回答",
+    "每次回答", "回答时请", "回答之前", "回答前请", "以后在回答", "后面在回答",
     "请先说明", "请记住", "别忘了", "长期记忆", "作为长期记忆",
     "下次",
     # Issue #82：否定式长期偏好（"不要每次都…"）。必须带频率/未来词，
@@ -75,6 +79,8 @@ _CLAUSE_BOUNDARY = "，。；、！？ \n\t"
 _ENGLISH_SIGNALS = (
     "i prefer", "i'm working on", "i am working on", "my project", "my research",
     "remember that", "from now on", "always use", "never use", "next time",
+    "going forward", "from here on", "in future answers", "when you answer",
+    "for future questions",
     # Issue #31：英文的"每次回答/回答前说明"偏好
     "every time", "before answering", "in every answer", "always respond",
     "please remember", "from now on please", "i want you to always",

@@ -190,3 +190,21 @@ def test_negative_preference_is_memorable(question):
 def test_one_off_negation_is_not_memorable(question):
     """一次性否定请求不能误命中——"不要"裸词不在信号表里。"""
     assert looks_memorable(question) is False
+
+
+def test_issue_116_colloquial_future_phrasing_is_memorable():
+    """用户原话『后面回答我的问题的时候』应被识别为长期偏好信号。
+
+    修复前词表只有"以后回答"，缺肯定式"后面回答"，导致闸 1 直接跳过、
+    记忆根本没写入，前端显示"没有检测到需要长期保存的稳定信息"。
+    """
+    from app.memory.manager import looks_memorable
+
+    assert looks_memorable(
+        "我希望你后面回答我的问题的时候，中文问题用中文回答，英文问题用英文回答"
+    )
+    assert looks_memorable("后面都请用中文回答")
+    assert looks_memorable("接下来回答时请先给结论")
+    # 一次性请求与一次性否定不应误命中
+    assert not looks_memorable("请帮我总结这段 PDF")
+    assert not looks_memorable("我不要这个答案")
